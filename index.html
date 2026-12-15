@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Barangay Ampayon Community &amp; Disaster Preparedness Portal</title>
+  <style>
+    /* Reset & Box Model */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.6;
+      color: #1f2937;
+      background-color: #ffffff;
+    }
+
+    /* Header & Navigation */
+    .site-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem 2rem;
+      background-color: #1e3a5f;
+      color: #ffffff;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .brand {
+      color: #ffffff;
+      font-size: 1.2rem;
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    .nav-list {
+      display: flex;
+      flex-wrap: wrap;
+      list-style: none;
+      gap: 1.25rem;
+    }
+
+    .nav-list a {
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 0.95rem;
+      padding: 0.25rem 0.5rem;
+      border-radius: 4px;
+    }
+
+    .nav-list a:hover {
+      background-color: rgba(255, 255, 255, 0.15);
+    }
+
+    /* Keyboard Accessibility Focus */
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible {
+      outline: 3px solid #fbbf24;
+      outline-offset: 2px;
+    }
+
+    /* Section 1: Hero */
+    .hero {
+      padding: 4rem 1.5rem;
+      background-color: #f1f5f9;
+      text-align: center;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .hero-inner {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.25rem 0.75rem;
+      margin-bottom: 1rem;
+      font-size: 0.85rem;
+      font-weight: bold;
+      color: #1e3a5f;
+      background-color: #dbeafe;
+      border-radius: 999px;
+    }
+
+    .hero h1 {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+      color: #0f172a;
+    }
+
+    .hero p {
+      font-size: 1.05rem;
+      color: #334155;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1rem;
+    }
+
+    .btn-primary,
+    .btn-secondary {
+      display: inline-block;
+      padding: 0.75rem 1.35rem;
+      font-weight: bold;
+      text-decoration: none;
+      border-radius: 6px;
+      border: 2px solid #1e3a5f;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background-color: #1e3a5f;
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background-color: #152a45;
+    }
+
+    .btn-secondary {
+      background-color: #ffffff;
+      color: #1e3a5f;
+    }
+
+    /* Shared Section Container */
+    .section-block {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 3.5rem 1.5rem;
+    }
+
+    .section-alt {
+      background-color: #f8fafc;
+      border-top: 1px solid #e2e8f0;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .section-title {
+      font-size: 1.6rem;
+      color: #0f172a;
+      margin-bottom: 0.5rem;
+    }
+
+    .section-subtitle {
+      color: #475569;
+      margin-bottom: 2rem;
+    }
+
+    /* Flexbox Card Grid */
+    .card-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+    }
+
+    .card {
+      flex: 1 1 280px;
+      padding: 1.5rem;
+      background-color: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+    }
+
+    .card h3 {
+      color: #1e3a5f;
+      margin-bottom: 0.6rem;
+    }
+
+    .card ul {
+      padding-left: 1.2rem;
+      margin-top: 0.5rem;
+    }
+
+    .card li {
+      margin-bottom: 0.35rem;
+    }
+
+    /* Section 3: Barangay Services Table */
+    .table-wrapper {
+      overflow-x: auto;
+      margin-top: 1rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background-color: #ffffff;
+    }
+
+    th,
+    td {
+      padding: 0.85rem 1rem;
+      text-align: left;
+      border: 1px solid #cbd5e1;
+    }
+
+    th {
+      background-color: #1e3a5f;
+      color: #ffffff;
+    }
+
+    tr:nth-child(even) {
+      background-color: #f8fafc;
+    }
+
+    /* Section 4: Contact & Hotlines */
+    .contact-layout {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+    }
+
+    .contact-info,
+    .contact-form {
+      flex: 1 1 320px;
+      padding: 1.5rem;
+      background-color: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+    }
+
+    .hotline-list {
+      list-style: none;
+      margin-top: 1rem;
+    }
+
+    .hotline-list li {
+      padding: 0.6rem 0;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .form-group {
+      margin-bottom: 1rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: bold;
+      margin-bottom: 0.35rem;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.65rem;
+      border: 1px solid #94a3b8;
+      border-radius: 4px;
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+
+    /* Footer */
+    .site-footer {
+      padding: 2rem 1.5rem;
+      text-align: center;
+      background-color: #1e3a5f;
+      color: #e2e8f0;
+      font-size: 0.9rem;
+    }
+
+    /* Responsive Media Queries */
+    @media (max-width: 768px) {
+      .site-header {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 1rem 1.25rem;
+      }
+
+      .hero h1 {
+        font-size: 1.6rem;
+      }
+
+      .section-block {
+        padding: 2.5rem 1.25rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .nav-list {
+        gap: 0.75rem;
+      }
+
+      .btn-primary,
+      .btn-secondary {
+        width: 100%;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header & Navigation -->
+  <header class="site-header">
+    <a class="brand" href="#home">Barangay Ampayon Portal</a>
+    <nav aria-label="Primary Navigation">
+      <ul class="nav-list">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#preparedness">Preparedness</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#contact">Contact &amp; Hotlines</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Section 1: Hero & Advisories -->
+    <section id="home" class="hero">
+      <div class="hero-inner">
+        <span class="badge">Community Information &amp; Safety Hub</span>
+        <h1>Barangay Ampayon Information &amp; Disaster Preparedness Portal</h1>
+        <p>Centralized access to local emergency readiness guides, evacuation zones, barangay service requirements, and verified community hotlines.</p>
+        <div class="hero-actions">
+          <a class="btn-primary" href="#preparedness">View Preparedness Guide</a>
+          <a class="btn-secondary" href="#contact">Emergency Hotlines</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Disaster Preparedness -->
+    <section id="preparedness" class="section-block">
+      <h2 class="section-title">Disaster Preparedness &amp; Evacuation Guide</h2>
+      <p class="section-subtitle">Essential steps and readiness checklists for typhoons, flooding, and earthquakes.</p>
+      <div class="card-row">
+        <article class="card">
+          <h3>Emergency Go-Bag Checklist</h3>
+          <ul>
+            <li>Drinking water (at least 3 days supply) and non-perishable food</li>
+            <li>First-aid kit, maintenance medicines, and face masks</li>
+            <li>Flashlight, extra batteries, whistle, and power bank</li>
+            <li>Waterproof pouch with valid IDs and emergency contacts</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Designated Evacuation Centers</h3>
+          <ul>
+            <li><strong>Zone 1–3:</strong> Ampayon Central Elementary School Covered Court</li>
+            <li><strong>Zone 4–6:</strong> Barangay Ampayon Multi-Purpose Gymnasium</li>
+            <li><strong>Priority Assistance:</strong> Senior citizens, PWDs, and pregnant residents</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Alert Level Actions</h3>
+          <ul>
+            <li><strong>Alert Level 1 (Monitor):</strong> Secure loose roofing and charge devices</li>
+            <li><strong>Alert Level 2 (Prepare):</strong> Stage go-bags and check family meeting point</li>
+            <li><strong>Alert Level 3 (Evacuate):</strong> Proceed calmly to assigned safe center</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- Section 3: Barangay Services -->
+    <section id="services" class="section-alt">
+      <div class="section-block">
+        <h2 class="section-title">Barangay Resident Services &amp; Requirements</h2>
+        <p class="section-subtitle">Standard office hours: Monday to Friday, 8:00 AM – 5:00 PM.</p>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Service / Document</th>
+                <th scope="col">Required Documents</th>
+                <th scope="col">Processing Time</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Barangay Clearance</td>
+                <td>Valid Government ID, Purok Clearance</td>
+                <td>15–30 minutes</td>
+              </tr>
+              <tr>
+                <td>Certificate of Residency</td>
+                <td>Valid ID showing Ampayon address, Purok Endorsement</td>
+                <td>15–30 minutes</td>
+              </tr>
+              <tr>
+                <td>Certificate of Indigency</td>
+                <td>Valid ID, Purok Clearance, Purpose Statement</td>
+                <td>15–30 minutes</td>
+              </tr>
+              <tr>
+                <td>Business Permit Endorsement</td>
+                <td>DTI/SEC Registration, Lease or Land Title, Clearance</td>
+                <td>1 working day</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Contact & Emergency Hotlines -->
+    <section id="contact" class="section-block">
+      <h2 class="section-title">Emergency Hotlines &amp; Resident Inquiry</h2>
+      <p class="section-subtitle">Reach local response units immediately or send a non-urgent community inquiry.</p>
+      <div class="contact-layout">
+        <div class="contact-info">
+          <h3>Local Emergency Contacts</h3>
+          <ul class="hotline-list">
+            <li><strong>National Emergency Hotline:</strong> 911</li>
+            <li><strong>Barangay Ampayon Action Center:</strong> (085) 342-0100 (Sample)</li>
+            <li><strong>Butuan City CDRRMO:</strong> (085) 341-2000 (Sample)</li>
+            <li><strong>Bureau of Fire Protection (BFP):</strong> (085) 342-5100 (Sample)</li>
+            <li><strong>Barangay Health Station:</strong> Open Mon–Fri, 8:00 AM – 5:00 PM</li>
+          </ul>
+        </div>
+
+        <form class="contact-form" action="#contact" method="get">
+          <h3>Submit a Resident Inquiry</h3>
+          <div class="form-group">
+            <label for="resident-name">Full Name</label>
+            <input id="resident-name" name="resident-name" type="text" placeholder="Juan Dela Cruz" required>
+          </div>
+          <div class="form-group">
+            <label for="topic">Inquiry Category</label>
+            <select id="topic" name="topic">
+              <option value="preparedness">Disaster Preparedness / Evacuation</option>
+              <option value="services">Barangay Clearance / Certificates</option>
+              <option value="feedback">Website Feedback</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="4" placeholder="Write your question or concern..." required></textarea>
+          </div>
+          <button class="btn-primary" type="submit">Send Inquiry</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Barangay Ampayon Community Information &amp; Disaster Preparedness Portal &bull; ITE 10 Final Group Project (Hypothetical Scenario)</p>
+  </footer>
+
+</body>
+</html>
+
+
